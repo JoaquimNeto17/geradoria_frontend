@@ -21,6 +21,7 @@
             --accent2:   #dfc293; /* Latão / Ouro Escovado */
             --text:      #f4f7f5; /* Branco Linho Clean */
             --muted:     #829488; /* Texto de Apoio Suave */
+            --placeholder: #54655a; /* Tom ideal para contraste de placeholder */
             --success:   #61b382;
             --error:     #dd6b6b;
             --radius:    16px;
@@ -244,6 +245,9 @@
             outline: none;
             transition: border-color .2s;
         }
+        input.ingrediente-input::placeholder {
+            color: var(--placeholder);
+        }
         input.ingrediente-input:focus {
             border-color: var(--accent);
         }
@@ -317,9 +321,9 @@
             padding: 10px;
             cursor: pointer;
             text-align: center;
-            transition: color .2s, border-color .2s;
+            transition: color .2s, border-color .2s, background .2s;
         }
-        .btn-secondary:hover { color: var(--text); border-color: var(--muted); }
+        .btn-secondary:hover { color: var(--text); border-color: var(--muted); background: rgba(255,255,255,0.02); }
 
         .spinner {
             display: inline-block;
@@ -540,17 +544,17 @@
                             <form id="recipe-form">
                                 <div id="inputs-container">
                                     <div class="input-wrap">
-                                        <div class="input-icon-cell"><div class="input-icon"><i class="fas fa-pepper-hot"></i></div></div>
+                                        <div class="input-icon-cell"><div class="input-icon" id="icon-0"><i class="fas fa-pepper-hot"></i></div></div>
                                         <div class="input-field-cell"><input type="text" placeholder="Ingrediente principal (ex: Frango)" class="ingrediente-input" required /></div>
                                         <div class="input-action-cell"></div>
                                     </div>
                                     <div class="input-wrap">
-                                        <div class="input-icon-cell"><div class="input-icon"><i class="fas fa-cheese"></i></div></div>
+                                        <div class="input-icon-cell"><div class="input-icon" id="icon-1"><i class="fas fa-cheese"></i></div></div>
                                         <div class="input-field-cell"><input type="text" placeholder="Segundo ingrediente (ex: Creme)" class="ingrediente-input" required /></div>
                                         <div class="input-action-cell"></div>
                                     </div>
                                     <div class="input-wrap">
-                                        <div class="input-icon-cell"><div class="input-icon"><i class="fas fa-carrot"></i></div></div>
+                                        <div class="input-icon-cell"><div class="input-icon" id="icon-2"><i class="fas fa-carrot"></i></div></div>
                                         <div class="input-field-cell"><input type="text" placeholder="Terceiro ingrediente (ex: Batata)" class="ingrediente-input" required /></div>
                                         <div class="input-action-cell"></div>
                                     </div>
@@ -618,7 +622,7 @@
                                     
                                     <div class="recipe-actions-box no-print">
                                         <button class="icon-btn" onclick="salvarReceita()" title="Salvar JSON"><i class="fas fa-save"></i></button>
-                                        <button class="icon-btn" onclick="copiarReceita()" title="Copiar Ficha"><i class="fas fa-copy"></i></button>
+                                        <button class="icon-btn" id="btn-copiar" onclick="copiarReceita()" title="Copiar Ficha"><i class="fas fa-copy"></i></button>
                                         <button class="icon-btn" onclick="window.print()" title="Imprimir"><i class="fas fa-print"></i></button>
                                         <button class="icon-btn" onclick="compartilharReceita()" title="Compartilhar"><i class="fas fa-share-alt"></i></button>
                                     </div>
@@ -664,6 +668,17 @@
         let currentRecipeData = null;
         const iconesCozinha = ["fa-pepper-hot", "fa-cheese", "fa-carrot", "fa-apple-whole", "fa-lemon", "fa-egg", "fa-fish"];
 
+        function rotacionarIconesIniciais() {
+            // Embeleza os 3 primeiros blocos misturando os ícones da cozinha aleatoriamente
+            const embaralhado = [...iconesCozinha].sort(() => 0.5 - Math.random());
+            for(let i = 0; i < 3; i++) {
+                const elementoIcone = document.getElementById(`icon-${i}`);
+                if(elementoIcone) {
+                    elementoIcone.innerHTML = `<i class="fas ${embaralhado[i]}"></i>`;
+                }
+            }
+        }
+
         function adicionarInput() {
             const total = document.querySelectorAll(".ingrediente-input").length + 1;
             const wrap = document.createElement("div");
@@ -673,7 +688,7 @@
 
             wrap.innerHTML = `
                 <div class="input-icon-cell"><div class="input-icon"><i class="fas ${iconeAleatorio}"></i></div></div>
-                <div class="input-field-cell"><input type="text" placeholder="Ingrediente extra ${total}" class="ingrediente-input" /></div>
+                <div class="input-field-cell"><input type="text" placeholder="Ingrediente extra ${total}" class="ingrediente-input" required /></div>
                 <div class="input-action-cell">
                     <button type="button" class="btn-remove" title="Remover Insumo"><i class="fas fa-xmark"></i></button>
                 </div>
@@ -783,14 +798,15 @@
 
         function reiniciarFormulario() {
             containerInputs.innerHTML = `
-                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon"><i class="fas fa-pepper-hot"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Ingrediente principal (ex: Frango)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
-                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon"><i class="fas fa-cheese"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Segundo ingrediente (ex: Creme)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
-                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon"><i class="fas fa-carrot"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Terceiro ingrediente (ex: Batata)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
+                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon" id="icon-0"><i class="fas fa-pepper-hot"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Ingrediente principal (ex: Frango)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
+                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon" id="icon-1"><i class="fas fa-cheese"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Segundo ingrediente (ex: Creme)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
+                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon" id="icon-2"><i class="fas fa-carrot"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Terceiro ingrediente (ex: Batata)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
             `;
             resultadoContainer.style.display = "none";
             emptyState.style.display = "block";
             esconderErro();
             currentRecipeData = null;
+            rotacionarIconesIniciais();
         }
 
         function salvarReceita() {
@@ -818,7 +834,16 @@
             const textoCompleto = `🍳 ${titulo}\n⏱ Tempo: ${tempo} | 🍽 ${porcoes} porções\n${textoIngredientes}${textoPreparo}`;
             
             await navigator.clipboard.writeText(textoCompleto);
-            alert("Ficha técnica copiada para a área de transferência!");
+            
+            // UX UPGRADE: Feedback elegante de cópia substituindo o alert nativo
+            const btnCopiar = document.getElementById("btn-copiar");
+            const iconeOriginal = btnCopiar.innerHTML;
+            btnCopiar.innerHTML = `<i class="fas fa-check" style="color: var(--success)"></i>`;
+            btnCopiar.style.borderColor = "var(--success)";
+            setTimeout(() => {
+                btnCopiar.innerHTML = iconeOriginal;
+                btnCopiar.style.borderColor = "";
+            }, 2000);
         }
 
         async function compartilharReceita() {
@@ -835,6 +860,9 @@
             h = h.slice(0, 10);
             localStorage.setItem("historicoReceitas", JSON.stringify(h));
         }
+
+        // Executa a aleatoriedade de ícones ao carregar a página pela primeira vez
+        window.addEventListener("DOMContentLoaded", rotacionarIconesIniciais);
     </script>
 </body>
 </html>
