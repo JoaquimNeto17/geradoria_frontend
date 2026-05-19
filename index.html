@@ -2,867 +2,863 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Chef IA — Workspace Gastronômico</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+    <title>Chef IA — Studio</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 
     <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        /* === PALETA BRANCO + LARANJA + AZUL === */
         :root {
-            --bg:        #0f1210; /* Grafite Oliva Profundo */
-            --surface:   #161c18; /* Sálvia Escuro Escandinavo */
-            --card:      #1f2621; /* Bloco Sálvia Confortável */
-            --border:    #2e3b33; /* Linhas Orgânicas */
-            --accent:    #5c8269; /* Verde Sálvia Premium */
-            --accent2:   #dfc293; /* Latão / Ouro Escovado */
-            --text:      #f4f7f5; /* Branco Linho Clean */
-            --muted:     #829488; /* Texto de Apoio Suave */
-            --placeholder: #54655a; /* Tom ideal para contraste de placeholder */
-            --success:   #61b382;
-            --error:     #dd6b6b;
-            --radius:    16px;
-            --radius-sm: 10px;
+            --bg-white:     #fafcff;      /* branco puro com leve tom gelo */
+            --bg-soft:      #f0f4fa;      /* fundo suave azulado */
+            --surface:      #ffffff;
+            --card:         #ffffff;
+            --border:       #e2e8f0;
+            --orange:       #f97316;      /* laranja vibrante */
+            --orange-dark:  #ea580c;
+            --orange-light: #ffedd5;
+            --blue-deep:    #1e3a8a;      /* azul profundo elegante */
+            --blue-accent:  #3b82f6;
+            --blue-soft:    #dbeafe;
+            --text-dark:    #1e293b;
+            --text-muted:   #64748b;
+            --success:      #10b981;
+            --error:        #ef4444;
+            --shadow-sm:    0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-md:    0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --radius-card:  24px;
+            --transition:   all 0.3s cubic-bezier(0.25, 0.8, 0.4, 1);
         }
 
-        html, body {
-            height: 100%;
-            background: var(--bg);
-            color: var(--text);
+        body {
+            background: var(--bg-white);
+            color: var(--text-dark);
             font-family: 'DM Sans', sans-serif;
-            overflow: hidden;
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: fixed;
         }
 
-        /* Textura sutil de fundo */
+        /* textura minimalista */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            background-image: radial-gradient(circle at 10% 20%, rgba(249,115,22,0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
             pointer-events: none;
-            z-index: 1;
+            z-index: 0;
         }
 
-        /* Otimização visual das barras de rolagem */
         ::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: transparent;
+            background: var(--border);
+            border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 20px;
+            background: var(--orange);
+            border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: var(--muted);
+            background: var(--orange-dark);
         }
 
-        /* LAYOUT FULL SCREEN */
-        .app-container {
-            display: table;
+        /* LAYOUT PRINCIPAL */
+        .app {
+            height: 100vh;
             width: 100%;
-            height: 100%;
+            display: flex;
+            flex-direction: column;
             position: relative;
             z-index: 2;
-            table-layout: fixed;
+            overflow: hidden;
         }
 
-        .app-row-header {
-            display: table-row;
-            height: 70px;
-        }
-
-        header {
-            display: table-cell;
-            vertical-align: middle;
-            padding: 0 30px;
-            background: var(--surface);
+        /* HEADER ELEGANTE */
+        .header {
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
+            padding: 0 28px;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
         }
 
-        .header-logo {
-            display: inline-block;
-            vertical-align: middle;
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
         }
-        .logo-mark {
-            display: inline-block;
-            vertical-align: middle;
-            width: 38px;
-            height: 38px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            border-radius: 10px;
-            text-align: center;
-            line-height: 38px;
-            font-size: 18px;
-            box-shadow: 0 4px 15px rgba(92,130,105,0.2);
-        }
-        .logo-text {
-            display: inline-block;
-            vertical-align: middle;
-            margin-left: 12px;
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(145deg, var(--orange), var(--orange-dark));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 10px 20px -5px rgba(249,115,22,0.3);
+            color: white;
         }
         .logo-text h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 18px;
+            font-size: 1.5rem;
             font-weight: 900;
-            line-height: 1;
+            background: linear-gradient(135deg, var(--blue-deep), var(--orange));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
         }
-        .logo-text p {
-            font-size: 11px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-        .header-badge {
-            float: right;
-            margin-top: 8px;
-            background: rgba(223,194,147,0.08);
-            border: 1px solid rgba(223,194,147,0.15);
-            color: var(--accent2);
-            font-size: 10px;
+        .logo-text span {
+            font-size: 0.7rem;
+            color: var(--orange);
             font-weight: 600;
             letter-spacing: 0.5px;
-            text-transform: uppercase;
-            padding: 4px 10px;
-            border-radius: 100px;
+        }
+        .badge {
+            background: linear-gradient(135deg, var(--blue-soft), white);
+            border: 1px solid var(--border);
+            border-radius: 60px;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--blue-deep);
+            backdrop-filter: blur(4px);
+            box-shadow: var(--shadow-sm);
+        }
+        .badge i {
+            color: var(--orange);
+            margin-right: 5px;
         }
 
-        .app-row-main {
-            display: table-row;
-            height: calc(100% - 70px);
-        }
-
+        /* WORKSPACE */
         .workspace {
-            display: table-cell;
-            width: 100%;
-            height: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
         }
 
-        .workspace-split {
-            display: table;
-            width: 100%;
-            height: 100%;
-            table-layout: fixed;
-        }
-
-        /* SIDEBAR DE COMANDOS */
-        .panel-sidebar {
-            display: table-cell;
-            width: 380px;
-            max-width: 380px;
+        /* SIDEBAR — BANCADA */
+        .sidebar {
             background: var(--surface);
-            border-right: 1px solid var(--border);
-            vertical-align: top;
-            padding: 30px;
-            position: relative;
-        }
-
-        .panel-sidebar-scroll {
-            height: 100%;
+            border-bottom: 1px solid var(--border);
+            padding: 24px 22px 20px;
+            transition: var(--transition);
+            max-height: 48%;
             overflow-y: auto;
-            padding-right: 4px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
         }
 
-        /* CONTEÚDO PRINCIPAL (RECEITA) */
-        .panel-content {
-            display: table-cell;
-            background: var(--bg);
-            vertical-align: top;
-            padding: 30px;
-            position: relative;
-        }
-
-        .panel-content-scroll {
-            height: 100%;
+        /* ÁREA PRINCIPAL */
+        .main-area {
+            flex: 1;
+            background: var(--bg-soft);
             overflow-y: auto;
-            padding-right: 8px;
+            padding: 28px 24px 32px;
         }
 
+        /* RESPONSIVIDADE PERFEITA */
+        @media (min-width: 780px) {
+            .workspace {
+                flex-direction: row;
+            }
+            .sidebar {
+                width: 380px;
+                max-height: 100%;
+                border-bottom: none;
+                border-right: 1px solid var(--border);
+                padding: 32px 28px;
+            }
+            .main-area {
+                padding: 32px 36px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .sidebar {
+                padding: 18px;
+            }
+            .main-area {
+                padding: 20px;
+            }
+            .header {
+                padding: 0 16px;
+            }
+            .logo-text h1 {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* ======= ESTILOS BANCADA ======= */
         .panel-title {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
+            font-size: 2rem;
             font-weight: 900;
+            background: linear-gradient(135deg, var(--blue-deep), var(--orange));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
             margin-bottom: 8px;
-            letter-spacing: -0.5px;
         }
-        .panel-subtitle {
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.5;
-            margin-bottom: 24px;
+        .sub {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 28px;
+            line-height: 1.4;
         }
-
         .section-label {
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1.6px;
             text-transform: uppercase;
-            color: var(--accent2);
-            margin-bottom: 14px;
-            display: block;
+            color: var(--orange);
+            margin: 20px 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        /* INPUTS DA BANCADA */
-        .input-wrap {
-            display: table;
-            width: 100%;
-            margin-bottom: 10px;
-            table-layout: fixed;
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            align-items: center;
+            animation: fadeSlideIn 0.25s ease;
         }
-        .input-icon-cell {
-            display: table-cell;
-            width: 40px;
-            vertical-align: middle;
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
         }
         .input-icon {
-            width: 34px;
-            height: 34px;
-            background: rgba(92,130,105,0.08);
-            border: 1px solid rgba(92,130,105,0.15);
-            border-radius: 8px;
-            text-align: center;
-            line-height: 34px;
-            font-size: 12px;
-            color: var(--accent);
-        }
-        .input-field-cell {
-            display: table-cell;
-            vertical-align: middle;
-        }
-        input.ingrediente-input {
-            width: 100%;
-            background: var(--card);
+            width: 48px;
+            height: 48px;
+            background: var(--blue-soft);
             border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 10px 14px;
-            color: var(--text);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--orange);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .input-field {
+            flex: 1;
+        }
+        .input-field input {
+            width: 100%;
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 13px 16px;
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            transition: var(--transition);
             outline: none;
-            transition: border-color .2s;
+            font-weight: 500;
         }
-        input.ingrediente-input::placeholder {
-            color: var(--placeholder);
+        .input-field input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
+            background: white;
         }
-        input.ingrediente-input:focus {
-            border-color: var(--accent);
-        }
-        .input-action-cell {
-            display: table-cell;
-            width: 40px;
-            text-align: right;
-            vertical-align: middle;
+        .input-field input::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
         }
         .btn-remove {
-            width: 34px;
-            height: 34px;
-            background: rgba(221,107,107,0.06);
-            border: 1px solid rgba(221,107,107,0.15);
-            border-radius: 8px;
+            width: 48px;
+            height: 48px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 18px;
             color: var(--error);
             cursor: pointer;
-            text-align: center;
-            line-height: 34px;
-            font-size: 12px;
-            transition: background .2s;
+            transition: var(--transition);
+            flex-shrink: 0;
         }
-        .btn-remove:hover { background: rgba(221,107,107,0.15); }
-
+        .btn-remove:hover {
+            background: #fee2e2;
+            transform: scale(0.94);
+            border-color: var(--error);
+        }
         .btn-add {
-            background: none;
-            border: 1px dashed var(--border);
-            border-radius: var(--radius-sm);
-            padding: 10px 14px;
-            color: var(--muted);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            cursor: pointer;
             width: 100%;
-            text-align: left;
-            margin-top: 6px;
-            transition: border-color .2s, color .2s;
+            background: var(--blue-soft);
+            border: 1px dashed var(--border);
+            border-radius: 20px;
+            padding: 13px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--blue-deep);
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition);
         }
-        .btn-add:hover { border-color: var(--accent); color: var(--text); }
-
-        /* BOTÕES PRINCIPAIS */
-        .actions-bar {
-            margin-top: 24px;
+        .btn-add:hover {
+            border-color: var(--orange);
+            background: #fff7ed;
+            color: var(--orange-dark);
         }
         .btn-primary {
             width: 100%;
-            background: linear-gradient(135deg, var(--accent), #45634f);
-            color: #fff;
-            font-family: 'DM Sans', sans-serif;
-            font-size: 14px;
-            font-weight: 600;
+            background: linear-gradient(105deg, var(--orange), var(--orange-dark));
             border: none;
-            border-radius: var(--radius-sm);
-            padding: 12px;
+            border-radius: 24px;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(92,130,105,0.15);
-            margin-bottom: 10px;
-            text-align: center;
+            transition: transform 0.15s, box-shadow 0.2s;
+            margin-top: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 20px -8px rgba(249,115,22,0.4);
         }
-        .btn-primary:hover { opacity: 0.95; }
-        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-
+        .btn-primary:active { transform: scale(0.97); }
+        .btn-primary:disabled { opacity: 0.6; transform: none; cursor: default; }
         .btn-secondary {
             width: 100%;
-            background: var(--card);
+            background: white;
             border: 1px solid var(--border);
-            color: var(--muted);
-            font-family: 'DM Sans', sans-serif;
-            font-size: 13px;
-            border-radius: var(--radius-sm);
-            padding: 10px;
-            cursor: pointer;
-            text-align: center;
-            transition: color .2s, border-color .2s, background .2s;
+            border-radius: 24px;
+            padding: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: var(--transition);
         }
-        .btn-secondary:hover { color: var(--text); border-color: var(--muted); background: rgba(255,255,255,0.02); }
-
+        .btn-secondary:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            background: #fff7ed;
+        }
+        .error-box {
+            background: #fef2f2;
+            border-left: 4px solid var(--error);
+            padding: 12px 16px;
+            border-radius: 18px;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            display: none;
+            color: #991b1b;
+        }
         .spinner {
             display: inline-block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid rgba(255,255,255,0.2);
-            border-top-color: #fff;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
             border-radius: 50%;
-            animation: spin .7s linear infinite;
+            animation: spin 0.7s linear infinite;
+            margin-left: 10px;
             vertical-align: middle;
-            margin-left: 6px;
         }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* ESTADO VAZIO / ESPERA */
-        .empty-state {
+        /* ESTADO VAZIO */
+        .empty {
             text-align: center;
-            padding-top: 15%;
+            padding: 12% 8%;
+            animation: fadeGentle 0.6s;
+            background: white;
+            border-radius: 32px;
+            box-shadow: var(--shadow-sm);
         }
-        .empty-state i {
-            font-size: 48px;
-            color: var(--border);
-            margin-bottom: 16px;
+        @keyframes fadeGentle {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0);}
         }
-        .empty-state h3 {
+        .empty i {
+            font-size: 5rem;
+            color: var(--orange);
+            opacity: 0.6;
+            margin-bottom: 20px;
+        }
+        .empty h3 {
             font-family: 'Playfair Display', serif;
-            font-size: 22px;
-            color: var(--muted);
+            font-size: 1.8rem;
+            color: var(--blue-deep);
+            margin-bottom: 8px;
         }
 
-        /* ERROS */
-        .error-box {
-            background: rgba(221,107,107,0.06);
-            border: 1px solid rgba(221,107,107,0.15);
-            color: #ff8c8c;
-            padding: 12px;
-            border-radius: var(--radius-sm);
-            font-size: 13px;
-            margin-top: 16px;
-            display: none;
+        /* RECEITA ESTILO PREMIUM */
+        .recipe-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 24px 28px;
+            border-radius: 28px;
+            box-shadow: var(--shadow-sm);
         }
-
-        /* SKELETON ANIMADO */
-        #skeleton { display: none; }
-        .skel-line {
-            background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%);
-            background-size: 400% 100%;
-            animation: shimmer 1.4s ease infinite;
-            border-radius: 6px;
-            margin-bottom: 12px;
-        }
-        @keyframes shimmer { to { background-position: -400% 0; } }
-
-        /* CONTEÚDO DA RECEITA */
-        #resultado-container { display: none; }
-        
-        .recipe-header-area {
-            display: block;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 20px;
-        }
-        
-        .recipe-title-box {
-            display: inline-block;
-            max-width: 70%;
-            vertical-align: top;
-        }
-        .recipe-title-box h2 {
+        .recipe-title h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 32px;
+            font-size: 2rem;
             font-weight: 900;
-            color: var(--text);
+            background: linear-gradient(135deg, var(--blue-deep), var(--orange));
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
             line-height: 1.2;
         }
-
-        .recipe-actions-box {
-            float: right;
+        @media (max-width: 550px) {
+            .recipe-title h2 {
+                font-size: 1.6rem;
+            }
+            .recipe-header {
+                padding: 18px;
+            }
         }
-        .icon-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--card);
-            color: var(--muted);
-            cursor: pointer;
-            display: inline-block;
-            text-align: center;
-            line-height: 36px;
-            font-size: 13px;
-            margin-left: 6px;
-            transition: all .2s;
-        }
-        .icon-btn:hover { border-color: var(--accent); color: var(--accent2); }
-
-        .info-pills {
-            margin-top: 12px;
+        .pills {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
         .pill {
-            display: inline-block;
-            background: rgba(255,255,255,0.02);
+            background: var(--blue-soft);
+            border: none;
+            border-radius: 40px;
+            padding: 6px 18px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--blue-deep);
+        }
+        .pill i {
+            color: var(--orange);
+            margin-right: 6px;
+        }
+        .recipe-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 18px;
+            background: white;
             border: 1px solid var(--border);
-            padding: 5px 12px;
-            border-radius: 100px;
-            font-size: 12px;
-            color: var(--muted);
-            margin-right: 8px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
         }
-        .pill i { color: var(--accent2); margin-right: 4px; }
-
-        /* DUAS COLUNAS DA COZINHA (CHECKLIST) */
-        .recipe-grid {
-            display: table;
-            width: 100%;
-            table-layout: fixed;
-        }
-        .recipe-col-ingredients {
-            display: table-cell;
-            width: 40%;
-            vertical-align: top;
-            padding-right: 30px;
-        }
-        .recipe-col-steps {
-            display: table-cell;
-            width: 60%;
-            vertical-align: top;
-            border-left: 1px solid var(--border);
-            padding-left: 30px;
+        .icon-btn:hover {
+            border-color: var(--orange);
+            color: var(--orange);
+            transform: translateY(-3px);
+            background: #fff7ed;
+            box-shadow: var(--shadow-sm);
         }
 
-        .help-text {
-            font-size: 11px;
-            color: var(--muted);
-            margin-bottom: 14px;
-            font-style: italic;
+        .grid-recipe {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-top: 8px;
         }
-
-        /* CHECKLIST / MARCAÇÃO */
-        .recipe-check-list {
+        .col-ingred {
+            flex: 1.2;
+            min-width: 240px;
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .col-steps {
+            flex: 1.8;
+            min-width: 280px;
+            background: white;
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .checklist {
             list-style: none;
         }
-        .recipe-check-list li {
+        .checklist li {
             position: relative;
-            padding: 8px 10px 8px 32px;
-            margin-bottom: 6px;
-            border-radius: 6px;
-            font-size: 14.5px;
-            line-height: 1.5;
+            padding: 12px 12px 12px 40px;
+            margin-bottom: 10px;
+            border-radius: 18px;
+            background: var(--bg-soft);
+            transition: 0.2s;
             cursor: pointer;
-            transition: background .2s, color .2s;
+            font-size: 0.9rem;
+            line-height: 1.45;
+            color: var(--text-dark);
+            font-weight: 500;
         }
-        .recipe-check-list li:hover {
-            background: rgba(255,255,255,0.02);
+        .checklist li:hover {
+            background: var(--blue-soft);
+            transform: translateX(6px);
         }
-        .recipe-check-list li::before {
-            content: '\f0c8';
+        .checklist li::before {
             font-family: 'Font Awesome 5 Free';
+            content: '\f0c8';
             font-weight: 400;
-            color: var(--border);
             position: absolute;
-            left: 10px;
-            top: 11px;
-            font-size: 13px;
+            left: 14px;
+            top: 13px;
+            color: var(--orange);
+            font-size: 0.9rem;
         }
-        .recipe-check-list li.checked {
-            color: var(--muted);
+        .checklist li.checked {
+            color: var(--text-muted);
             text-decoration: line-through;
+            text-decoration-thickness: 1px;
+            background: #f8fafc;
         }
-        .recipe-check-list li.checked::before {
+        .checklist li.checked::before {
             content: '\f14a';
             font-weight: 900;
             color: var(--success);
         }
+        .help-text {
+            font-size: 0.7rem;
+            color: var(--orange);
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
 
-        /* REGRAS DE IMPRESSÃO */
+        /* SKELETON */
+        .skeleton-container {
+            display: none;
+        }
+        .skeleton-card {
+            background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+            background-size: 300% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 24px;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
         @media print {
             .no-print { display: none !important; }
-            html, body { overflow: auto; height: auto; background: white; color: black; }
-            .app-container, .app-row-main, .workspace, .workspace-split { display: block; height: auto; }
-            .panel-content { display: block; padding: 0; }
-            .recipe-grid { display: block; }
-            .recipe-col-ingredients, .recipe-col-steps { display: block; width: 100%; padding: 0; margin-bottom: 30px; border: none; }
-            .recipe-check-list li { color: black !important; text-decoration: none !important; }
-            .recipe-check-list li::before { display: none !important; }
+            .sidebar, .header, .recipe-actions { display: none; }
+            .main-area { background: white; padding: 0; }
+            .col-ingred, .col-steps, .recipe-header { box-shadow: none; border: 1px solid #ccc; }
         }
     </style>
 </head>
 <body>
+<div class="app">
+    <div class="header no-print">
+        <div class="logo-area">
+            <div class="logo-icon">🍊</div>
+            <div class="logo-text">
+                <h1>Chef IA</h1>
+                <span>Estúdio Laranja & Azul</span>
+            </div>
+        </div>
+        <div class="badge"><i class="fas fa-crown"></i> Premium Creative</div>
+    </div>
 
-    <div class="app-container">
-        <div class="app-row-header no-print">
-            <header>
-                <div class="header-inner">
-                    <div class="header-logo">
-                        <div class="logo-mark">👨‍🍳</div>
-                        <div class="logo-text">
-                            <h1>Chef IA</h1>
-                            <p>Workspace Gastronômico Profissional</p>
-                        </div>
-                    </div>
-                    <div class="header-badge">✦ Modo Estúdio</div>
+    <div class="workspace">
+        <div class="sidebar no-print">
+            <h2 class="panel-title">Bancada Criativa</h2>
+            <p class="sub">Monte seus ingredientes com liberdade, a IA transforma em arte culinária.</p>
+            <div class="section-label"><i class="fas fa-basket-shopping"></i> SELEÇÃO ATUAL</div>
+            <form id="form-receita">
+                <div id="inputs-wrapper"></div>
+                <button type="button" class="btn-add" id="btn-add-insumo"><i class="fas fa-plus-circle"></i> Adicionar ingrediente</button>
+                <div style="margin-top: 24px;">
+                    <button type="submit" id="btn-gerar" class="btn-primary"><span id="btn-label"><i class="fas fa-magic"></i> Criar Receita</span><div id="spin-load" class="spinner" style="display:none;"></div></button>
+                    <button type="button" id="btn-limpar" class="btn-secondary"><i class="fas fa-refresh"></i> Limpar tudo</button>
                 </div>
-            </header>
+                <div id="error-msg" class="error-box"><i class="fas fa-exclamation-triangle"></i> <span id="error-texto"></span></div>
+            </form>
         </div>
 
-        <div class="app-row-main">
-            <div class="workspace">
-                <div class="workspace-split">
-                    
-                    <div class="panel-sidebar no-print">
-                        <div class="panel-sidebar-scroll">
-                            <h2 class="panel-title">Bancada</h2>
-                            <p class="panel-subtitle">Monte seu estoque temporário de insumos para que a IA estruture o cardápio.</p>
-                            
-                            <span class="section-label"><i class="fas fa-cubes"></i> Ingredientes Atuais</span>
-                            
-                            <form id="recipe-form">
-                                <div id="inputs-container">
-                                    <div class="input-wrap">
-                                        <div class="input-icon-cell"><div class="input-icon" id="icon-0"><i class="fas fa-pepper-hot"></i></div></div>
-                                        <div class="input-field-cell"><input type="text" placeholder="Ingrediente principal (ex: Frango)" class="ingrediente-input" required /></div>
-                                        <div class="input-action-cell"></div>
-                                    </div>
-                                    <div class="input-wrap">
-                                        <div class="input-icon-cell"><div class="input-icon" id="icon-1"><i class="fas fa-cheese"></i></div></div>
-                                        <div class="input-field-cell"><input type="text" placeholder="Segundo ingrediente (ex: Creme)" class="ingrediente-input" required /></div>
-                                        <div class="input-action-cell"></div>
-                                    </div>
-                                    <div class="input-wrap">
-                                        <div class="input-icon-cell"><div class="input-icon" id="icon-2"><i class="fas fa-carrot"></i></div></div>
-                                        <div class="input-field-cell"><input type="text" placeholder="Terceiro ingrediente (ex: Batata)" class="ingrediente-input" required /></div>
-                                        <div class="input-action-cell"></div>
-                                    </div>
-                                </div>
+        <div class="main-area">
+            <div id="empty-state-view" class="empty">
+                <i class="fas fa-kitchen-set"></i>
+                <h3>Cozinha inspiradora</h3>
+                <p style="color: var(--text-muted); margin-top: 12px;">Adicione 3 ou mais ingredientes e toque em "Criar Receita"</p>
+            </div>
 
-                                <button type="button" class="btn-add" onclick="adicionarInput()">
-                                    <i class="fas fa-plus"></i> Adicionar Insumo Extra
-                                </button>
+            <div id="skeleton-loading" style="display: none;">
+                <div class="skeleton-card" style="height: 48px; width: 55%; margin-bottom: 24px;"></div>
+                <div class="skeleton-card" style="height: 22px; width: 35%; margin-bottom: 36px;"></div>
+                <div style="display: flex; gap: 28px; flex-wrap: wrap;">
+                    <div style="flex:1"><div class="skeleton-card" style="height: 200px;"></div></div>
+                    <div style="flex:1.5"><div class="skeleton-card" style="height: 240px;"></div></div>
+                </div>
+            </div>
 
-                                <div class="actions-bar">
-                                    <button type="submit" id="btn-enviar" class="btn-primary">
-                                        <span id="btn-text"><i class="fas fa-fire-burner"></i> Elaborar Receita</span>
-                                        <div id="loading-spinner" class="spinner" style="display:none;"></div>
-                                    </button>
-                                    <button type="button" class="btn-secondary" onclick="reiniciarFormulario()">
-                                        <i class="fas fa-eraser"></i> Limpar Bancada
-                                    </button>
-                                </div>
-                            </form>
-
-                            <div id="error-message" class="error-box">
-                                <i class="fas fa-circle-exclamation"></i> <span id="error-text"></span>
-                            </div>
+            <div id="recipe-container" style="display: none;">
+                <div class="recipe-header">
+                    <div class="recipe-title">
+                        <h2 id="recipe-title"></h2>
+                        <div class="pills">
+                            <span class="pill"><i class="far fa-clock"></i> <span id="recipe-time"></span></span>
+                            <span class="pill"><i class="fas fa-utensils"></i> <span id="recipe-servings"></span> porções</span>
                         </div>
                     </div>
-
-                    <div class="panel-content">
-                        <div class="panel-content-scroll">
-                            
-                            <div id="empty-state-view" class="empty-state no-print">
-                                <i class="fas fa-mortar-pestle"></i>
-                                <h3>Nenhuma ordem de serviço ativa</h3>
-                                <p style="color: var(--muted); font-size: 13px; margin-top: 6px;">Preencha a bancada ao lado para gerar a ficha técnica completa.</p>
-                            </div>
-
-                            <div id="skeleton">
-                                <div class="skel-line" style="height:35px; width:50%; margin-bottom:20px;"></div>
-                                <div class="skel-line" style="height:20px; width:20%; margin-bottom:40px;"></div>
-                                <div style="display: flex; gap: 40px;">
-                                    <div style="flex: 1;">
-                                        <div class="skel-line" style="height:18px; width:40%; margin-bottom:15px;"></div>
-                                        <div class="skel-line" style="height:14px; width:90%;"></div>
-                                        <div class="skel-line" style="height:14px; width:85%;"></div>
-                                        <div class="skel-line" style="height:14px; width:80%;"></div>
-                                    </div>
-                                    <div style="flex: 1.5;">
-                                        <div class="skel-line" style="height:18px; width:40%; margin-bottom:15px;"></div>
-                                        <div class="skel-line" style="height:14px; width:95%;"></div>
-                                        <div class="skel-line" style="height:14px; width:90%;"></div>
-                                        <div class="skel-line" style="height:14px; width:75%;"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div id="resultado-container">
-                                
-                                <div class="recipe-header-area">
-                                    <div class="recipe-title-box">
-                                        <h2 id="rec-titulo"></h2>
-                                        <div class="info-pills">
-                                            <div class="pill"><i class="far fa-clock"></i> <span id="rec-tempo"></span></div>
-                                            <div class="pill"><i class="fas fa-utensils"></i> <span id="rec-porcoes"></span> porções</div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="recipe-actions-box no-print">
-                                        <button class="icon-btn" onclick="salvarReceita()" title="Salvar JSON"><i class="fas fa-save"></i></button>
-                                        <button class="icon-btn" id="btn-copiar" onclick="copiarReceita()" title="Copiar Ficha"><i class="fas fa-copy"></i></button>
-                                        <button class="icon-btn" onclick="window.print()" title="Imprimir"><i class="fas fa-print"></i></button>
-                                        <button class="icon-btn" onclick="compartilharReceita()" title="Compartilhar"><i class="fas fa-share-alt"></i></button>
-                                    </div>
-                                </div>
-
-                                <div class="recipe-grid">
-                                    <div class="recipe-col-ingredients">
-                                        <span class="section-label">Mise en Place (Insumos)</span>
-                                        <p class="help-text no-print"><i class="far fa-check-square"></i> Clique para marcar os itens checados</p>
-                                        <ul id="rec-ingredientes" class="recipe-check-list"></ul>
-                                    </div>
-                                    
-                                    <div class="recipe-col-steps">
-                                        <span class="section-label">Marcha de Preparo</span>
-                                        <p class="help-text no-print"><i class="far fa-check-square"></i> Clique nas etapas conforme concluir a execução</p>
-                                        <ol id="rec-preparo" class="recipe-check-list"></ol>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                        </div>
+                    <div class="recipe-actions">
+                        <button class="icon-btn" id="btn-save-json" title="Salvar JSON"><i class="fas fa-save"></i></button>
+                        <button class="icon-btn" id="btn-copy" title="Copiar receita"><i class="fas fa-copy"></i></button>
+                        <button class="icon-btn" onclick="window.print()" title="Imprimir"><i class="fas fa-print"></i></button>
+                        <button class="icon-btn" id="btn-share" title="Compartilhar"><i class="fas fa-share-alt"></i></button>
                     </div>
-
+                </div>
+                <div class="grid-recipe">
+                    <div class="col-ingred">
+                        <div class="section-label"><i class="fas fa-list-ul"></i> Ingredientes</div>
+                        <p class="help-text no-print"><i class="far fa-check-circle"></i> Clique para marcar como usado</p>
+                        <ul id="ingredients-list" class="checklist"></ul>
+                    </div>
+                    <div class="col-steps">
+                        <div class="section-label"><i class="fas fa-chalkboard-user"></i> Modo de Preparo</div>
+                        <p class="help-text no-print"><i class="far fa-hand-peace"></i> Marque etapas concluídas</p>
+                        <ol id="steps-list" class="checklist" style="list-style: none;"></ol>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <script>
-        const API_URL = "https://geradoria-backend-163f.vercel.app/generate";
+<script>
+    const API_URL = "https://geradoria-backend-163f.vercel.app/generate";
+    const wrapper = document.getElementById("inputs-wrapper");
+    const emptyDiv = document.getElementById("empty-state-view");
+    const recipeContainer = document.getElementById("recipe-container");
+    const skeletonDiv = document.getElementById("skeleton-loading");
+    const errorBox = document.getElementById("error-msg");
+    const errorTextSpan = document.getElementById("error-texto");
+    const btnGerar = document.getElementById("btn-gerar");
+    const spin = document.getElementById("spin-load");
+    const btnLabel = document.getElementById("btn-label");
 
-        const form               = document.getElementById("recipe-form");
-        const containerInputs    = document.getElementById("inputs-container");
-        const spinner            = document.getElementById("loading-spinner");
-        const btnEnviar          = document.getElementById("btn-enviar");
-        const emptyState         = document.getElementById("empty-state-view");
-        const resultadoContainer = document.getElementById("resultado-container");
-        const errorContainer     = document.getElementById("error-message");
-        const errorText          = document.getElementById("error-text");
-        const skeleton           = document.getElementById("skeleton");
+    let currentRecipe = null;
 
-        let currentRecipeData = null;
-        const iconesCozinha = ["fa-pepper-hot", "fa-cheese", "fa-carrot", "fa-apple-whole", "fa-lemon", "fa-egg", "fa-fish"];
+    const iconsList = ["fa-pepper-hot", "fa-cheese", "fa-carrot", "fa-apple-whole", "fa-lemon", "fa-egg", "fa-fish", "fa-drumstick-bite", "fa-bowl-food", "fa-seedling", "fa-wheat-awn", "fa-utensils"];
 
-        function rotacionarIconesIniciais() {
-            // Embeleza os 3 primeiros blocos misturando os ícones da cozinha aleatoriamente
-            const embaralhado = [...iconesCozinha].sort(() => 0.5 - Math.random());
-            for(let i = 0; i < 3; i++) {
-                const elementoIcone = document.getElementById(`icon-${i}`);
-                if(elementoIcone) {
-                    elementoIcone.innerHTML = `<i class="fas ${embaralhado[i]}"></i>`;
-                }
-            }
+    function randomIcon() {
+        return iconsList[Math.floor(Math.random() * iconsList.length)];
+    }
+
+    function createInputRow(placeholder, iconClass, withRemove = false) {
+        const row = document.createElement("div");
+        row.className = "input-row";
+        const iconHtml = `<div class="input-icon"><i class="fas ${iconClass}"></i></div>`;
+        const inputHtml = `<div class="input-field"><input type="text" class="ingredient-input" placeholder="${placeholder}" required /></div>`;
+        let actionsHtml = `<div class="input-action"></div>`;
+        if (withRemove) {
+            actionsHtml = `<div class="input-action"><button type="button" class="btn-remove"><i class="fas fa-trash-alt"></i></button></div>`;
         }
-
-        function adicionarInput() {
-            const total = document.querySelectorAll(".ingrediente-input").length + 1;
-            const wrap = document.createElement("div");
-            wrap.className = "input-wrap";
-            
-            const iconeAleatorio = iconesCozinha[Math.floor(Math.random() * iconesCozinha.length)];
-
-            wrap.innerHTML = `
-                <div class="input-icon-cell"><div class="input-icon"><i class="fas ${iconeAleatorio}"></i></div></div>
-                <div class="input-field-cell"><input type="text" placeholder="Ingrediente extra ${total}" class="ingrediente-input" required /></div>
-                <div class="input-action-cell">
-                    <button type="button" class="btn-remove" title="Remover Insumo"><i class="fas fa-xmark"></i></button>
-                </div>
-            `;
-            wrap.querySelector(".btn-remove").onclick = () => {
-                wrap.remove();
-                reorganizarPlaceholders();
+        row.innerHTML = iconHtml + inputHtml + actionsHtml;
+        if (withRemove && row.querySelector(".btn-remove")) {
+            const removeBtn = row.querySelector(".btn-remove");
+            removeBtn.onclick = () => {
+                row.remove();
+                updatePlaceholders();
             };
-            containerInputs.appendChild(wrap);
         }
+        return row;
+    }
 
-        function reorganizarPlaceholders() {
-            document.querySelectorAll(".ingrediente-input").forEach((el, i) => {
-                if(i < 3) {
-                    const exemplos = ["principal (ex: Frango)", "(ex: Creme)", "(ex: Batata)"];
-                    el.placeholder = `Ingrediente ${exemplos[i]}`;
-                } else {
-                    el.placeholder = `Ingrediente extra ${i + 1}`;
-                }
+    function initializeInputs() {
+        wrapper.innerHTML = "";
+        const rows = [
+            createInputRow("Frango, peixe, tofu ou carne", randomIcon(), false),
+            createInputRow("Creme, leite, iogurte ou caldo", randomIcon(), false),
+            createInputRow("Batata, legumes, arroz ou massa", randomIcon(), true)
+        ];
+        rows.forEach(row => wrapper.appendChild(row));
+        updatePlaceholders();
+    }
+
+    function updatePlaceholders() {
+        const inputs = document.querySelectorAll(".ingredient-input");
+        inputs.forEach((inp, idx) => {
+            if (idx === 0) inp.placeholder = "Proteína principal...";
+            else if (idx === 1) inp.placeholder = "Base cremosa ou líquida...";
+            else if (idx === 2) inp.placeholder = "Acompanhamento...";
+            else inp.placeholder = `Ingrediente extra ${idx + 1}`;
+        });
+    }
+
+    function adicionarInputExtra() {
+        const total = document.querySelectorAll(".ingredient-input").length + 1;
+        const newRow = createInputRow(`Ingrediente especial ${total}`, randomIcon(), true);
+        wrapper.appendChild(newRow);
+        updatePlaceholders();
+        newRow.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("btn-add-insumo").onclick = adicionarInputExtra;
+
+    function getIngredientes() {
+        const inputs = document.querySelectorAll(".ingredient-input");
+        const values = Array.from(inputs).map(i => i.value.trim()).filter(v => v !== "");
+        return [...new Set(values)];
+    }
+
+    function showError(msg) {
+        errorTextSpan.innerText = msg;
+        errorBox.style.display = "block";
+        setTimeout(() => { if (errorBox) errorBox.style.display = "none"; }, 5000);
+    }
+
+    function hideError() { errorBox.style.display = "none"; }
+
+    async function gerarReceita(event) {
+        event.preventDefault();
+        hideError();
+        const ingredientes = getIngredientes();
+        if (ingredientes.length < 3) {
+            showError("Adicione pelo menos 3 ingredientes para criar uma receita especial.");
+            return;
+        }
+        emptyDiv.style.display = "none";
+        recipeContainer.style.display = "none";
+        skeletonDiv.style.display = "block";
+        spin.style.display = "inline-block";
+        btnLabel.style.opacity = "0.7";
+        btnGerar.disabled = true;
+
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 16000);
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ingredientes }),
+                signal: controller.signal
             });
-        }
-
-        form.addEventListener("submit", e => { e.preventDefault(); gerarReceita(); });
-
-        async function gerarReceita() {
-            esconderErro();
-            const inputs = document.querySelectorAll(".ingrediente-input");
-            const ingredientes = [...new Set(
-                Array.from(inputs).map(i => i.value.trim()).filter(v => v !== "")
-            )];
-
-            if (ingredientes.length < 3) {
-                mostrarErro("Insira ao menos 3 insumos na sua bancada.");
-                return;
+            clearTimeout(timeoutId);
+            const data = await response.json();
+            if (data.status === "success" && data.dados_receita) {
+                currentRecipe = data.dados_receita;
+                renderRecipe(currentRecipe);
+                recipeContainer.style.display = "block";
+                emptyDiv.style.display = "none";
+            } else {
+                showError(data.message || "Não foi possível criar a receita com esses ingredientes.");
+                emptyDiv.style.display = "block";
             }
-
-            emptyState.style.display = "none";
-            resultadoContainer.style.display = "none";
-            skeleton.style.display = "block";
-            spinner.style.display  = "block";
-            document.getElementById("btn-text").style.opacity = "0.5";
-            btnEnviar.disabled = true;
-
-            try {
-                const controller = new AbortController();
-                setTimeout(() => controller.abort(), 15000);
-
-                const response = await fetch(API_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ ingredientes }),
-                    signal: controller.signal
-                });
-
-                const data = await response.json();
-
-                if (data.status === "success" && data.dados_receita) {
-                    currentRecipeData = data.dados_receita;
-                    exibirReceita(currentRecipeData);
-                } else {
-                    mostrarErro(data.message || "Erro ao consolidar os ingredientes.");
-                    emptyState.style.display = "block";
-                }
-            } catch (error) {
-                mostrarErro("Servidor indisponível ou timeout na requisição.");
-                emptyState.style.display = "block";
-            } finally {
-                skeleton.style.display = "none";
-                spinner.style.display  = "none";
-                document.getElementById("btn-text").style.opacity = "1";
-                btnEnviar.disabled = false;
-            }
+        } catch (err) {
+            showError("Erro de conexão. Verifique sua internet e tente novamente.");
+            emptyDiv.style.display = "block";
+        } finally {
+            skeletonDiv.style.display = "none";
+            spin.style.display = "none";
+            btnLabel.style.opacity = "1";
+            btnGerar.disabled = false;
         }
+    }
 
-        function exibirReceita(receita) {
-            document.getElementById("rec-titulo").innerText  = receita.nome_da_receita || "Receita Exclusiva";
-            document.getElementById("rec-tempo").innerText   = receita.tempo_de_preparo || "30 min";
-            document.getElementById("rec-porcoes").innerText = receita.porcoes || "4";
+    function renderRecipe(recipe) {
+        document.getElementById("recipe-title").innerText = recipe.nome_da_receita || "Criação Especial";
+        document.getElementById("recipe-time").innerText = recipe.tempo_de_preparo || "35 min";
+        document.getElementById("recipe-servings").innerText = recipe.porcoes || "4";
 
-            const ul = document.getElementById("rec-ingredientes");
-            ul.innerHTML = "";
-            (Array.isArray(receita.ingredientes) ? receita.ingredientes : []).forEach(item => {
-                const li = document.createElement("li"); 
-                li.innerText = item; 
-                li.onclick = () => li.classList.toggle("checked");
-                ul.appendChild(li);
-            });
+        const ul = document.getElementById("ingredients-list");
+        ul.innerHTML = "";
+        (recipe.ingredientes || []).forEach(item => {
+            const li = document.createElement("li");
+            li.innerText = item;
+            li.onclick = () => li.classList.toggle("checked");
+            ul.appendChild(li);
+        });
 
-            const ol = document.getElementById("rec-preparo");
-            ol.innerHTML = "";
-            (Array.isArray(receita.modo_de_preparo) ? receita.modo_de_preparo : []).forEach((item, index) => {
-                const li = document.createElement("li"); 
-                li.innerText = `${index + 1}. ${item}`; 
-                li.onclick = () => li.classList.toggle("checked");
-                ol.appendChild(li);
-            });
+        const ol = document.getElementById("steps-list");
+        ol.innerHTML = "";
+        (recipe.modo_de_preparo || []).forEach((step, idx) => {
+            const li = document.createElement("li");
+            li.innerText = `${idx+1}. ${step}`;
+            li.onclick = () => li.classList.toggle("checked");
+            ol.appendChild(li);
+        });
+        salvarHistorico(recipe);
+    }
 
-            resultadoContainer.style.display = "block";
-            salvarHistorico(receita);
-        }
+    function salvarHistorico(rec) {
+        let hist = JSON.parse(localStorage.getItem("historicoChef")) || [];
+        hist.unshift(rec);
+        hist = hist.slice(0, 10);
+        localStorage.setItem("historicoChef", JSON.stringify(hist));
+    }
 
-        function mostrarErro(msg) {
-            errorText.innerText = " " + msg;
-            errorContainer.style.display = "block";
-        }
-        function esconderErro() { errorContainer.style.display = "none"; }
+    function limparTudo() {
+        initializeInputs();
+        emptyDiv.style.display = "block";
+        recipeContainer.style.display = "none";
+        hideError();
+        currentRecipe = null;
+    }
 
-        function reiniciarFormulario() {
-            containerInputs.innerHTML = `
-                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon" id="icon-0"><i class="fas fa-pepper-hot"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Ingrediente principal (ex: Frango)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
-                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon" id="icon-1"><i class="fas fa-cheese"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Segundo ingrediente (ex: Creme)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
-                <div class="input-wrap"><div class="input-icon-cell"><div class="input-icon" id="icon-2"><i class="fas fa-carrot"></i></div></div><div class="input-field-cell"><input type="text" placeholder="Terceiro ingrediente (ex: Batata)" class="ingrediente-input" required /></div><div class="input-action-cell"></div></div>
-            `;
-            resultadoContainer.style.display = "none";
-            emptyState.style.display = "block";
-            esconderErro();
-            currentRecipeData = null;
-            rotacionarIconesIniciais();
-        }
+    function salvarJSON() {
+        if (!currentRecipe) return;
+        const blob = new Blob([JSON.stringify(currentRecipe, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `receita_${currentRecipe.nome_da_receita || "chef"}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
 
-        function salvarReceita() {
-            if (!currentRecipeData) return;
-            const blob = new Blob([JSON.stringify(currentRecipeData, null, 2)], { type: "application/json" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = `${currentRecipeData.nome_da_receita || 'receita'}.json`;
-            a.click();
-            URL.revokeObjectURL(a.href);
-        }
+    async function copiarFicha() {
+        if (!currentRecipe) return;
+        let ingredientesStr = "", preparoStr = "";
+        document.querySelectorAll("#ingredients-list li").forEach(li => ingredientesStr += `• ${li.innerText}\n`);
+        document.querySelectorAll("#steps-list li").forEach(li => preparoStr += `${li.innerText}\n`);
+        const titulo = document.getElementById("recipe-title").innerText;
+        const tempo = document.getElementById("recipe-time").innerText;
+        const porcoes = document.getElementById("recipe-servings").innerText;
+        const finalText = `🍊 ${titulo}\n⏱️ ${tempo}  |  🍽️ ${porcoes} porções\n\n📌 INGREDIENTES:\n${ingredientesStr}\n👨‍🍳 PREPARO:\n${preparoStr}`;
+        await navigator.clipboard.writeText(finalText);
+        const copyBtn = document.getElementById("btn-copy");
+        const originalHtml = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<i class="fas fa-check" style="color:#10b981"></i>';
+        setTimeout(() => { copyBtn.innerHTML = originalHtml; }, 2000);
+    }
 
-        async function copiarReceita() {
-            if (!currentRecipeData) return;
-            const titulo = document.getElementById("rec-titulo").innerText;
-            const tempo = document.getElementById("rec-tempo").innerText;
-            const porcoes = document.getElementById("rec-porcoes").innerText;
-            
-            let textoIngredientes = "\n[Mise en Place]\n";
-            document.querySelectorAll("#rec-ingredientes li").forEach(el => textoIngredientes += `- ${el.innerText}\n`);
-            
-            let textoPreparo = "\n[Marcha de Preparo]\n";
-            document.querySelectorAll("#rec-preparo li").forEach(el => textoPreparo += `${el.innerText}\n`);
+    async function compartilhar() {
+        if (!currentRecipe) return;
+        if (navigator.share) {
+            try { await navigator.share({ title: "Chef IA", text: `✨ ${currentRecipe.nome_da_receita} ✨` }); } catch(e) {}
+        } else { copiarFicha(); }
+    }
 
-            const textoCompleto = `🍳 ${titulo}\n⏱ Tempo: ${tempo} | 🍽 ${porcoes} porções\n${textoIngredientes}${textoPreparo}`;
-            
-            await navigator.clipboard.writeText(textoCompleto);
-            
-            // UX UPGRADE: Feedback elegante de cópia substituindo o alert nativo
-            const btnCopiar = document.getElementById("btn-copiar");
-            const iconeOriginal = btnCopiar.innerHTML;
-            btnCopiar.innerHTML = `<i class="fas fa-check" style="color: var(--success)"></i>`;
-            btnCopiar.style.borderColor = "var(--success)";
-            setTimeout(() => {
-                btnCopiar.innerHTML = iconeOriginal;
-                btnCopiar.style.borderColor = "";
-            }, 2000);
-        }
+    document.getElementById("form-receita").addEventListener("submit", gerarReceita);
+    document.getElementById("btn-limpar").addEventListener("click", limparTudo);
+    document.getElementById("btn-save-json").addEventListener("click", salvarJSON);
+    document.getElementById("btn-copy").addEventListener("click", copiarFicha);
+    document.getElementById("btn-share").addEventListener("click", compartilhar);
 
-        async function compartilharReceita() {
-            if (!currentRecipeData) return;
-            const titulo = currentRecipeData.nome_da_receita;
-            if (navigator.share) {
-                try { await navigator.share({ title: titulo, text: `🍳 Ficha técnica: ${titulo}` }); } catch (e) {}
-            } else { copiarReceita(); }
-        }
-
-        function salvarHistorico(receita) {
-            let h = JSON.parse(localStorage.getItem("historicoReceitas")) || [];
-            h.unshift(receita);
-            h = h.slice(0, 10);
-            localStorage.setItem("historicoReceitas", JSON.stringify(h));
-        }
-
-        // Executa a aleatoriedade de ícones ao carregar a página pela primeira vez
-        window.addEventListener("DOMContentLoaded", rotacionarIconesIniciais);
-    </script>
+    initializeInputs();
+</script>
 </body>
 </html>
