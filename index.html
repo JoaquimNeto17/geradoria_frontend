@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerador de Receitas | Chef IA</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .recipe-show {
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+
+            background: #111827;
+            color: white;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            z-index: 999;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            #resultado-container {
+                box-shadow: none !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-amber-500 text-white py-6 shadow-lg text-center">
+        <h1 class="text-3xl font-bold">🍳 Gerador de Receitas</h1>
+        <p class="text-sm mt-2 opacity-90">
+            Insira ingredientes e deixe a IA cozinhar.
+        </p>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-2xl mx-auto w-full p-4 mt-6">
+
+        <!-- CARD -->
+        <div class="bg-white rounded-2xl shadow-lg p-6">
+
+            <h2 class="text-xl font-bold text-gray-700 mb-5">
+                Ingredientes
+            </h2>
+
+            <!-- FORM -->
+            <form id="recipe-form">
+
+                <div id="inputs-container" class="space-y-3">
+
+                    <input
+                        type="text"
+                        placeholder="Ingrediente 1"
+                        class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Ingrediente 2"
+                        class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                        required
+                    />
+
+                    <input
+                        type="text"
+                        placeholder="Ingrediente 3"
+                        class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                        required
+                    />
+                </div>
+
+                <!-- ADD -->
+                <button
+                    type="button"
+                    onclick="adicionarInput()"
+                    class="mt-4 text-amber-600 font-semibold hover:text-amber-700 transition"
+                >
+                    <i class="fas fa-plus-circle"></i>
+                    Adicionar ingrediente
+                </button>
+
+                <!-- BUTTONS -->
+                <div class="mt-6 flex flex-col sm:flex-row gap-4">
+
+                    <button
+                        type="submit"
+                        id="btn-enviar"
+                        class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-lg transition flex justify-center items-center gap-3"
+                    >
+                        <span id="btn-text">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            Gerar receita
+                        </span>
+
+                        <div
+                            id="loading-spinner"
+                            class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+                        ></div>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="reiniciarFormulario()"
+                        class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-3 px-6 rounded-lg transition"
+                    >
+                        <i class="fas fa-rotate-left"></i>
+                        Reiniciar
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- ERRO -->
+        <div
+            id="error-message"
+            class="hidden mt-4 bg-red-100 border border-red-300 text-red-700 rounded-lg p-4"
+        ></div>
+
+        <!-- SKELETON -->
+        <div
+            id="skeleton"
+            class="hidden mt-6 bg-white rounded-2xl shadow-lg p-6 animate-pulse"
+        >
+            <div class="h-7 bg-gray-200 rounded w-1/2 mb-4"></div>
+            <div class="h-4 bg-gray-200 rounded mb-3"></div>
+            <div class="h-4 bg-gray-200 rounded mb-3"></div>
+            <div class="h-4 bg-gray-200 rounded w-5/6"></div>
+        </div>
+
+        <!-- RESULTADO -->
+        <div
+            id="resultado-container"
+            class="hidden mt-6 bg-white rounded-2xl shadow-lg p-6 border-t-4 border-amber-500 recipe-show"
+        >
+
+            <!-- TOP -->
+            <div class="flex flex-wrap gap-3 justify-between items-start">
+
+                <h2
+                    id="rec-titulo"
+                    class="text-3xl font-bold text-gray-800"
+                ></h2>
+
+                <!-- ACTIONS -->
+                <div class="flex gap-2 no-print">
+
+                    <!-- SAVE -->
+                    <button
+                        onclick="salvarReceita()"
+                        class="tooltip bg-green-100 hover:bg-green-200 text-green-700 w-10 h-10 rounded-full flex items-center justify-center"
+                    >
+                        <i class="fas fa-save"></i>
+                        <span class="tooltip-text">
+                            Salvar receita
+                        </span>
+                    </button>
+
+                    <!-- COPY -->
+                    <button
+                        onclick="copiarReceita()"
+                        class="tooltip bg-purple-100 hover:bg-purple-200 text-purple-700 w-10 h-10 rounded-full flex items-center justify-center"
+                    >
+                        <i class="fas fa-copy"></i>
+                        <span class="tooltip-text">
+                            Copiar receita
+                        </span>
+                    </button>
+
+                    <!-- PRINT -->
+                    <button
+                        onclick="window.print()"
+                        class="tooltip bg-blue-100 hover:bg-blue-200 text-blue-700 w-10 h-10 rounded-full flex items-center justify-center"
+                    >
+                        <i class="fas fa-print"></i>
+                        <span class="tooltip-text">
+                            Imprimir
+                        </span>
+                    </button>
+
+                    <!-- SHARE -->
+                    <button
+                        onclick="compartilharReceita()"
+                        class="tooltip bg-indigo-100 hover:bg-indigo-200 text-indigo-700 w-10 h-10 rounded-full flex items-center justify-center"
+                    >
+                        <i class="fas fa-share-alt"></i>
+                        <span class="tooltip-text">
+                            Compartilhar
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- INFO -->
+            <div class="mt-4 bg-amber-50 rounded-xl p-4 flex flex-wrap gap-4 text-sm text-gray-700">
+
+                <p>
+                    <i class="far fa-clock"></i>
+                    <strong>Tempo:</strong>
+                    <span id="rec-tempo"></span>
+                </p>
+
+                <p>
+                    <i class="fas fa-utensils"></i>
+                    <strong>Porções:</strong>
+                    <span id="rec-porcoes"></span>
+                </p>
+            </div>
+
+            <!-- INGREDIENTES -->
+            <div class="mt-6">
+                <h3 class="text-xl font-bold text-gray-700 mb-3">
+                    📋 Ingredientes
+                </h3>
+
+                <ul
+                    id="rec-ingredientes"
+                    class="list-disc pl-6 text-gray-600 space-y-2"
+                ></ul>
+            </div>
+
+            <!-- PREPARO -->
+            <div class="mt-6">
+                <h3 class="text-xl font-bold text-gray-700 mb-3">
+                    👨‍🍳 Modo de preparo
+                </h3>
+
+                <ol
+                    id="rec-preparo"
+                    class="list-decimal pl-6 text-gray-600 space-y-3"
+                ></ol>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-amber-500 text-white text-center py-5 mt-10 no-print">
+        <p class="font-semibold">
+            © Gerador de Receitas com IA
+        </p>
+
+        <p class="text-xs opacity-80 mt-1">
+            Receita gerada por inteligência artificial.
+        </p>
+    </footer>
+
+    <script>
+        // ================= API =================
+
+        const API_URL =
+            "https://geradoria-backend-163f.vercel.app/generate";
+
+        // ================= DOM =================
+
+        const form = document.getElementById("recipe-form");
+        const containerInputs =
+            document.getElementById("inputs-container");
+
+        const spinner =
+            document.getElementById("loading-spinner");
+
+        const btnEnviar =
+            document.getElementById("btn-enviar");
+
+        const resultadoContainer =
+            document.getElementById("resultado-container");
+
+        const errorContainer =
+            document.getElementById("error-message");
+
+        const skeleton =
+            document.getElementById("skeleton");
+
+        let currentRecipeData = null;
+
+        // ================= INPUT =================
+
+        function adicionarInput() {
+
+            const total =
+                document.querySelectorAll(".ingrediente-input").length + 1;
+
+            const wrapper = document.createElement("div");
+
+            wrapper.className =
+                "flex gap-2 items-center animate-fade-in";
+
+            wrapper.innerHTML = `
+                <input
+                    type="text"
+                    placeholder="Ingrediente ${total}"
+                    class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                />
+
+                <button
+                    type="button"
+                    class="bg-red-100 hover:bg-red-200 text-red-600 px-4 py-3 rounded-lg"
+                >
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+
+            wrapper.querySelector("button").onclick = () => {
+                wrapper.remove();
+                reorganizarPlaceholders();
+            };
+
+            containerInputs.appendChild(wrapper);
+        }
+
+        function reorganizarPlaceholders() {
+
+            const inputs =
+                document.querySelectorAll(".ingrediente-input");
+
+            inputs.forEach((input, index) => {
+                input.placeholder =
+                    `Ingrediente ${index + 1}`;
+            });
+        }
+
+        // ================= FORM =================
+
+        form.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            gerarReceita();
+        });
+
+        // ================= GERAR =================
+
+        async function gerarReceita() {
+
+            esconderErro();
+
+            const inputs =
+                document.querySelectorAll(".ingrediente-input");
+
+            const ingredientes =
+                [...new Set(
+                    Array.from(inputs)
+                        .map(i => i.value.trim())
+                        .filter(v => v !== "")
+                )];
+
+            if (ingredientes.length < 3) {
+                mostrarErro(
+                    "Adicione pelo menos 3 ingredientes diferentes."
+                );
+                return;
+            }
+
+            resultadoContainer.classList.add("hidden");
+
+            skeleton.classList.remove("hidden");
+
+            spinner.classList.remove("hidden");
+
+            btnEnviar.disabled = true;
+
+            try {
+
+                const controller = new AbortController();
+
+                setTimeout(() => controller.abort(), 15000);
+
+                const response = await fetch(API_URL, {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        ingredientes
+                    }),
+
+                    signal: controller.signal
+                });
+
+                const data = await response.json();
+
+                console.log(data);
+
+                if (
+                    data.status === "success" &&
+                    data.dados_receita
+                ) {
+
+                    currentRecipeData =
+                        data.dados_receita;
+
+                    exibirReceita(currentRecipeData);
+
+                } else {
+
+                    mostrarErro(
+                        data.message ||
+                        "Erro ao gerar receita."
+                    );
+                }
+
+            } catch (error) {
+
+                console.error(error);
+
+                mostrarErro(
+                    "Erro ao conectar com a API."
+                );
+
+            } finally {
+
+                skeleton.classList.add("hidden");
+
+                spinner.classList.add("hidden");
+
+                btnEnviar.disabled = false;
+            }
+        }
+
+        // ================= RECEITA =================
+
+        function exibirReceita(receita) {
+
+            document.getElementById("rec-titulo").innerText =
+                receita.nome_da_receita || "Receita";
+
+            document.getElementById("rec-tempo").innerText =
+                receita.tempo_de_preparo || "30 min";
+
+            document.getElementById("rec-porcoes").innerText =
+                receita.porcoes || "4";
+
+            // INGREDIENTES
+
+            const ul =
+                document.getElementById("rec-ingredientes");
+
+            ul.innerHTML = "";
+
+            const ingredientes =
+                Array.isArray(receita.ingredientes)
+                    ? receita.ingredientes
+                    : [];
+
+            ingredientes.forEach(item => {
+
+                const li = document.createElement("li");
+
+                li.innerText = item;
+
+                ul.appendChild(li);
+            });
+
+            // PREPARO
+
+            const ol =
+                document.getElementById("rec-preparo");
+
+            ol.innerHTML = "";
+
+            const preparo =
+                Array.isArray(receita.modo_de_preparo)
+                    ? receita.modo_de_preparo
+                    : [];
+
+            preparo.forEach(item => {
+
+                const li = document.createElement("li");
+
+                li.innerText = item;
+
+                ol.appendChild(li);
+            });
+
+            resultadoContainer.classList.remove("hidden");
+
+            resultadoContainer.scrollIntoView({
+                behavior: "smooth"
+            });
+
+            salvarHistorico(receita);
+        }
+
+        // ================= ERRO =================
+
+        function mostrarErro(msg) {
+
+            errorContainer.innerText = msg;
+
+            errorContainer.classList.remove("hidden");
+        }
+
+        function esconderErro() {
+
+            errorContainer.classList.add("hidden");
+        }
+
+        // ================= RESET =================
+
+        function reiniciarFormulario() {
+
+            containerInputs.innerHTML = `
+                <input
+                    type="text"
+                    placeholder="Ingrediente 1"
+                    class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                />
+
+                <input
+                    type="text"
+                    placeholder="Ingrediente 2"
+                    class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                />
+
+                <input
+                    type="text"
+                    placeholder="Ingrediente 3"
+                    class="ingrediente-input w-full border border-gray-300 rounded-lg p-3 outline-none focus:ring-2 focus:ring-amber-500"
+                />
+            `;
+
+            resultadoContainer.classList.add("hidden");
+
+            esconderErro();
+
+            currentRecipeData = null;
+        }
+
+        // ================= SALVAR =================
+
+        function salvarReceita() {
+
+            if (!currentRecipeData) return;
+
+            const conteudo =
+                JSON.stringify(currentRecipeData, null, 2);
+
+            const blob =
+                new Blob([conteudo], {
+                    type: "application/json"
+                });
+
+            const url =
+                URL.createObjectURL(blob);
+
+            const a =
+                document.createElement("a");
+
+            a.href = url;
+
+            a.download = "receita.json";
+
+            a.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        // ================= COPIAR =================
+
+        async function copiarReceita() {
+
+            if (!currentRecipeData) return;
+
+            const texto =
+                document.getElementById(
+                    "resultado-container"
+                ).innerText;
+
+            await navigator.clipboard.writeText(texto);
+
+            alert("Receita copiada.");
+        }
+
+        // ================= SHARE =================
+
+        async function compartilharReceita() {
+
+            if (!currentRecipeData) return;
+
+            const titulo =
+                currentRecipeData.nome_da_receita;
+
+            const texto =
+                `🍳 ${titulo}`;
+
+            if (navigator.share) {
+
+                try {
+
+                    await navigator.share({
+                        title: titulo,
+                        text: texto
+                    });
+
+                } catch (e) {
+                    console.log(e);
+                }
+
+            } else {
+
+                copiarReceita();
+            }
+        }
+
+        // ================= HISTÓRICO =================
+
+        function salvarHistorico(receita) {
+
+            let historico =
+                JSON.parse(
+                    localStorage.getItem(
+                        "historicoReceitas"
+                    )
+                ) || [];
+
+            historico.unshift(receita);
+
+            historico = historico.slice(0, 10);
+
+            localStorage.setItem(
+                "historicoReceitas",
+                JSON.stringify(historico)
+            );
+        }
+    </script>
+</body>
+</html>
